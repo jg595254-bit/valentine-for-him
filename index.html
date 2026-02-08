@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Week 💖</title>
+<style>
+body{
+  margin:0;
+  font-family: 'Comic Sans MS', cursive;
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  text-align:center;
+}
+.card{
+  background:#fff;
+  padding:25px;
+  border-radius:20px;
+  width:320px;
+  box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+button{
+  background:#ff4d6d;
+  color:white;
+  border:none;
+  padding:10px 20px;
+  border-radius:25px;
+  font-size:16px;
+  cursor:pointer;
+}
+#no{
+  background:#ccc;
+  position:absolute;
+}
+h1{color:#ff4d6d;}
+</style>
+</head>
+<body>
+
+<div class="card" id="content">
+  <h1>🌹 Rose Day</h1>
+  <p>If I could give you a rose every time I thought of you, I'd have a garden by now.</p>
+  <button onclick="next()">Next 💕</button>
+</div>
+
+<script>
+let day = 0;
+const days = [
+  ["🌹 Rose Day","You make my life beautiful, just like a rose."],
+  ["💍 Propose Day","I don’t know about forever, but I choose you today."],
+  ["🍫 Chocolate Day","Life with you is sweeter than chocolate."],
+  ["🧸 Teddy Day","When I can’t hug you, imagine this teddy is me."],
+  ["🤞 Promise Day","I promise honesty, effort, and choosing us."],
+  ["🤗 Hug Day","Sending you the warmest hug, just for you."],
+  ["😘 Kiss Day","Saving this for real… but this one’s just for you."],
+  ["❤️ Valentine’s Day","Will you be my Valentine? 💖"]
+];
+
+function next(){
+  day++;
+  if(day < days.length-1){
+    document.getElementById("content").innerHTML = `
+      <h1>${days[day][0]}</h1>
+      <p>${days[day][1]}</p>
+      <button onclick="next()">Next 💕</button>
+    `;
+  } else {
+    document.getElementById("content").innerHTML = `
+      <h1>${days[day][0]}</h1>
+      <p>${days[day][1]}</p>
+      <button onclick="yes()">Yes 💘</button>
+      <button id="no">No 😜</button>
+    `;
+
+    const noBtn = document.getElementById("no");
+    noBtn.addEventListener("mouseover", ()=>{
+      noBtn.style.left = Math.random()*300+"px";
+      noBtn.style.top = Math.random()*300+"px";
+    });
+  }
+}
+
+function yes(){
+  document.body.innerHTML = `
+    <div class="card">
+      <h1>YAYYYY 💕🥰</h1>
+      <p>You just made this Valentine unforgettable ❤️</p>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
